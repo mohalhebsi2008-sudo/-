@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مولّد الشعر الشامل</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>مولّد الشعر الشامل ✨</h1>
+      <p class="sub">
+        اختر النوع + اللهجة + عدد الأبيات + القافية (اختياري)، وولّد قصيدة جاهزة للنسخ.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card controls">
+      <div class="grid">
+        <label class="field">
+          <span>الاسم (اختياري)</span>
+          <input id="nameInput" type="text" placeholder="مثال: مهره" maxlength="24" />
+        </label>
+
+        <label class="field">
+          <span>نوع القصيدة</span>
+          <select id="typeSelect">
+            <option value="ghazal">❤️ غزل</option>
+            <option value="madh">🏆 مدح</option>
+            <option value="ritha">😢 رثاء</option>
+            <option value="itab">💔 عتاب</option>
+            <option value="fakhr">🔥 فخر</option>
+            <option value="watani">🇦🇪 وطني</option>
+            <option value="deeni">🕌 ديني</option>
+            <option value="hija">🎭 هجاء</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>الأسلوب/اللهجة</span>
+          <select id="dialectSelect">
+            <option value="emirati">🇦🇪 إماراتي</option>
+            <option value="khaleeji">🌙 خليجي</option>
+            <option value="fusha">📚 فصيح</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>عدد الأبيات</span>
+          <select id="linesSelect">
+            <option value="2">2</option>
+            <option value="4" selected>4</option>
+            <option value="6">6</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>قافية (اختياري)</span>
+          <select id="rhymePreset">
+            <option value="">بدون قافية محددة</option>
+            <option value="ار">ـار</option>
+            <option value="ان">ـان</option>
+            <option value="يل">ـيل</option>
+            <option value="ود">ـود</option>
+            <option value="يد">ـيد</option>
+            <option value="ين">ـين</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>أو اكتب قافية بنفسك (بدون “ـ”)</span>
+          <input id="rhymeCustom" type="text" placeholder="مثال: ار" maxlength="3" />
+        </label>
+      </div>
+
+      <div class="row actions">
+        <button id="genBtn" class="btn primary">ولّد قصيدة</button>
+        <button id="regenBtn" class="btn">🔁 إعادة توليد</button>
+        <button id="copyBtn" class="btn">📋 نسخ</button>
+      </div>
+
+      <p class="hint">
+        ملاحظة: القافية اختيارية. إذا اخترتها، بيحاول الموقع يختم كل بيت بنفس القافية.
+      </p>
+    </section>
+
+    <section class="card output">
+      <div class="out-head">
+        <h2 id="outTitle">—</h2>
+        <span id="outMeta" class="meta">—</span>
+      </div>
+
+      <pre id="poemBox" class="poem" aria-label="ناتج القصيدة">اختر الإعدادات واضغط “ولّد قصيدة”.</pre>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">
+      <span>© مولّد الشعر الشامل — مشروع صفحة واحدة</span>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
